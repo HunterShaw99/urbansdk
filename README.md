@@ -10,12 +10,12 @@ A FastAPI microservice for ingesting, storing, and querying geospatial traffic s
 
 The platform is organized into four layers:
 
-| Layer | Components | Purpose |
-|---|---|---|
-| **Data Sources** | `link_info`, `duval_jan1` | Raw road segment and speed record datasets |
-| **Database** | PostgreSQL + PostGIS | Persistent storage with spatial indexing |
-| **API** | FastAPI + SQLAlchemy | RESTful endpoints with spatial and temporal aggregation |
-| **Client** | Jupyter Notebook | Interactive map visualization and tabular analysis |
+| Layer            | Components                | Purpose                                                 |
+| ---------------- | ------------------------- | ------------------------------------------------------- |
+| **Data Sources** | `link_info`, `duval_jan1` | Raw road segment and speed record datasets              |
+| **Database**     | PostgreSQL + PostGIS      | Persistent storage with spatial indexing                |
+| **API**          | FastAPI + SQLAlchemy      | RESTful endpoints with spatial and temporal aggregation |
+| **Client**       | Jupyter Notebook          | Interactive map visualization and tabular analysis      |
 
 ### Data Flow
 
@@ -51,14 +51,14 @@ Jupyter Notebook  (notebook.ipynb)
 
 ## Tech Stack
 
-| Component | Technology |
-|---|---|
-| API framework | FastAPI |
-| ORM | SQLAlchemy 2.x + GeoAlchemy2 |
-| Database | PostgreSQL + PostGIS |
-| Data validation | Pydantic v2 |
-| ASGI server | Uvicorn |
-| Visualization | mapboxgl, matplotlib, pandas |
+| Component       | Technology                   |
+| --------------- | ---------------------------- |
+| API framework   | FastAPI                      |
+| ORM             | SQLAlchemy 2.x + GeoAlchemy2 |
+| Database        | PostgreSQL + PostGIS         |
+| Data validation | Pydantic v2                  |
+| ASGI server     | Uvicorn                      |
+| Visualization   | mapboxgl, matplotlib, pandas |
 
 ---
 
@@ -166,15 +166,15 @@ Interactive docs (Swagger UI): `http://localhost:8000/docs`
 
 ### Time Periods
 
-| ID | Name | Hours |
-|---|---|---|
-| 1 | Overnight | 00:00 – 03:59 |
-| 2 | Early Morning | 04:00 – 06:59 |
-| 3 | AM Peak | 07:00 – 09:59 |
-| 4 | Midday | 10:00 – 12:59 |
-| 5 | Early Afternoon | 13:00 – 15:59 |
-| 6 | PM Peak | 16:00 – 18:59 |
-| 7 | Evening | 19:00 – 23:59 |
+| ID  | Name            | Hours         |
+| --- | --------------- | ------------- |
+| 1   | Overnight       | 00:00 – 03:59 |
+| 2   | Early Morning   | 04:00 – 06:59 |
+| 3   | AM Peak         | 07:00 – 09:59 |
+| 4   | Midday          | 10:00 – 12:59 |
+| 5   | Early Afternoon | 13:00 – 15:59 |
+| 6   | PM Peak         | 16:00 – 18:59 |
+| 7   | Evening         | 19:00 – 23:59 |
 
 Day and period names are **case-insensitive** and **whitespace-normalized** (`"AM  Peak"` and `"am peak"` both resolve correctly).
 
@@ -186,12 +186,12 @@ Aggregated average speed per road segment for a given day and time period.
 
 **Query parameters**
 
-| Param | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `day` | string | yes | — | Day of week, e.g. `Monday` |
-| `period` | string | yes | — | Period name, e.g. `AM Peak` |
-| `limit` | int | no | 100 | Max results (1 – 1000) |
-| `offset` | int | no | 0 | Pagination offset |
+| Param    | Type   | Required | Default | Description                 |
+| -------- | ------ | -------- | ------- | --------------------------- |
+| `day`    | string | yes      | —       | Day of week, e.g. `Monday`  |
+| `period` | string | yes      | —       | Period name, e.g. `AM Peak` |
+| `limit`  | int    | no       | 100     | Max results (1 – 1000)      |
+| `offset` | int    | no       | 0       | Pagination offset           |
 
 **Example**
 
@@ -210,7 +210,12 @@ curl "http://localhost:8000/aggregates/?day=Monday&period=AM+Peak&limit=5"
     "record_count": 3,
     "geometry": {
       "type": "MultiLineString",
-      "coordinates": [[[-81.59791, 30.24124], [-81.59801, 30.24135]]]
+      "coordinates": [
+        [
+          [-81.59791, 30.24124],
+          [-81.59801, 30.24135]
+        ]
+      ]
     }
   }
 ]
@@ -256,13 +261,13 @@ Links with average speed below a threshold for at least `min_days` distinct days
 
 **Query parameters**
 
-| Param | Type | Required | Description |
-|---|---|---|---|
-| `period` | string | yes | Time period name |
-| `threshold` | float | yes | Speed threshold in mph |
-| `min_days` | int | yes | Minimum number of days below threshold |
-| `limit` | int | no | Max results (default 100, max 1000) |
-| `offset` | int | no | Pagination offset |
+| Param       | Type   | Required | Description                            |
+| ----------- | ------ | -------- | -------------------------------------- |
+| `period`    | string | yes      | Time period name                       |
+| `threshold` | float  | yes      | Speed threshold in mph                 |
+| `min_days`  | int    | yes      | Minimum number of days below threshold |
+| `limit`     | int    | no       | Max results (default 100, max 1000)    |
+| `offset`    | int    | no       | Pagination offset                      |
 
 **Example**
 
@@ -301,13 +306,13 @@ Road segments intersecting a bounding box for a given day and period.
 }
 ```
 
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `day` | string | yes | Day of week |
-| `period` | string | yes | Time period name |
-| `bbox` | float[4] | yes | `[min_lon, min_lat, max_lon, max_lat]` — min must be less than max |
-| `limit` | int | no | Max results (default 100, max 1000) |
-| `offset` | int | no | Pagination offset |
+| Field    | Type     | Required | Description                                                        |
+| -------- | -------- | -------- | ------------------------------------------------------------------ |
+| `day`    | string   | yes      | Day of week                                                        |
+| `period` | string   | yes      | Time period name                                                   |
+| `bbox`   | float[4] | yes      | `[min_lon, min_lat, max_lon, max_lat]` — min must be less than max |
+| `limit`  | int      | no       | Max results (default 100, max 1000)                                |
+| `offset` | int      | no       | Pagination offset                                                  |
 
 **Example**
 
@@ -323,11 +328,11 @@ curl -X POST "http://localhost:8000/aggregates/spatial_filter/" \
 
 ## Error Responses
 
-| Status | Cause |
-|---|---|
-| 400 | Invalid `day` or `period` name — response includes valid values |
-| 404 | `link_id` not found in `link_info` |
-| 422 | Missing required parameter, wrong type, or invalid `bbox` |
+| Status | Cause                                                           |
+| ------ | --------------------------------------------------------------- |
+| 400    | Invalid `day` or `period` name — response includes valid values |
+| 404    | `link_id` not found in `link_info`                              |
+| 422    | Missing required parameter, wrong type, or invalid `bbox`       |
 
 ---
 
@@ -335,30 +340,30 @@ curl -X POST "http://localhost:8000/aggregates/spatial_filter/" \
 
 ### `link_info`
 
-| Column | Type | Description |
-|---|---|---|
-| `id` | integer PK | Internal row ID |
-| `link_id` | integer | Road segment identifier (unique, indexed) |
-| `road_name` | varchar(50) | Human-readable road name |
-| `_length` | real | Segment length |
-| `usdk_speed_category` | integer | Speed category code |
-| `funclass_id` | integer | Functional class |
-| `speedcat` | integer | Speed category |
-| `geom` | geometry(4326) | MultiLineString road geometry |
+| Column                | Type           | Description                               |
+| --------------------- | -------------- | ----------------------------------------- |
+| `id`                  | integer PK     | Internal row ID                           |
+| `link_id`             | integer        | Road segment identifier (unique, indexed) |
+| `road_name`           | varchar(50)    | Human-readable road name                  |
+| `_length`             | real           | Segment length                            |
+| `usdk_speed_category` | integer        | Speed category code                       |
+| `funclass_id`         | integer        | Functional class                          |
+| `speedcat`            | integer        | Speed category                            |
+| `geom`                | geometry(4326) | MultiLineString road geometry             |
 
 ### `duval_jan1`
 
-| Column | Type | Description |
-|---|---|---|
-| `id` | integer PK | Internal row ID |
-| `link_id` | integer FK | References `link_info.link_id` |
-| `date_time` | varchar | ISO 8601 timestamp string |
-| `average_speed` | real | Average speed (mph) |
-| `freeflow` | real | Free-flow speed (mph) |
-| `day_of_week` | integer | 1=Sunday … 7=Saturday |
-| `period` | integer | 1–7 matching time period table above |
-| `confidence` | integer | Data confidence score |
-| `count` | integer | Number of observations |
+| Column          | Type       | Description                          |
+| --------------- | ---------- | ------------------------------------ |
+| `id`            | integer PK | Internal row ID                      |
+| `link_id`       | integer FK | References `link_info.link_id`       |
+| `date_time`     | varchar    | ISO 8601 timestamp string            |
+| `average_speed` | real       | Average speed (mph)                  |
+| `freeflow`      | real       | Free-flow speed (mph)                |
+| `day_of_week`   | integer    | 1=Sunday … 7=Saturday                |
+| `period`        | integer    | 1–7 matching time period table above |
+| `confidence`    | integer    | Data confidence score                |
+| `count`         | integer    | Number of observations               |
 
 ---
 
@@ -377,7 +382,6 @@ Then run all cells. The notebook:
 3. Queries `POST /aggregates/spatial_filter/` for a sub-region map
 4. Queries `GET /patterns/slow_links/` for congestion analysis
 5. Produces a speed distribution histogram and slowest-roads bar chart
-6. Generates and saves `architecture.png`
 
 ```bash
 source .venv/bin/activate
